@@ -18,3 +18,14 @@
 - **Where:** `.gitignore`, `tests/acceptance/__pycache__/` (git index only)
 - **Why:** Committing `.pyc` files inside `tests/acceptance/` would cause false-positive lock diffs whenever `pytest` runs; adding `.gitignore` is explicitly planned in `design.md` Section B.4 and not critical.
 - **How:** Committed `.gitignore` and cleaned git index; verified `git status --porcelain -- tests/acceptance` is clean.
+
+## MR-02 — Stop before push / PR / merge to `main` (Critical Item I)
+
+- **Type:** critical stop
+- **Status:** stopped — critical I
+- **Who:** Coordinator (Stage 6 handoff) → User
+- **What:** Feature branch `sdlc/youtube-download-upgrade` is fully implemented, audited (`PASS`, 0 rejections), smoke-tested (`5 passed`), and ready for remote push / PR / merge to `main`.
+- **When:** 2026-12-11 12:02 UTC — feature commit on `sdlc/youtube-download-upgrade`
+- **Where:** Branch `sdlc/youtube-download-upgrade` → `main` (all components `C-01..C-05`, `E-01..E-12`, `INV-01..INV-07`, `J-01..J-04`)
+- **Why:** Pushing to remote, opening a PR, or merging to `main` is an external / irreversible action (Critical Item `I` in `autonomous_mode.md`) requiring explicit user approval.
+- **How:** Committed locally on `sdlc/youtube-download-upgrade` only; stopped and presented options to the User.
