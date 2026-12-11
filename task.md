@@ -4,7 +4,7 @@
 > **Assigned to:** `coder` swarm worker (`.agents/rules/sdlc-guardrails.md`)
 > **Coder model:** Gemini 4 Hydrogen (High) (gemini-4-hydrogen-high)
 > **Source of truth:** `design.md` Sections A and B
-> **Status:** `Pending` (Awaiting Phase 1 Approval & Phase 1.5 Acceptance Baseline)
+> **Status:** `In Progress`
 
 ---
 
@@ -12,7 +12,7 @@
 <!-- Read-only for the Coder. The Auditor checks the directory is unchanged since the latest SHA below. -->
 <!-- On re-baselining, add the new SHA as a new line; never delete earlier lines (audit trail). -->
 - **Directory:** `tests/acceptance/`
-- **Baseline SHA:** `<pending>` — YYYY-MM-DD — initial baseline
+- **Baseline SHA:** `29192cfa0c2cebadcd19e876865b3fb65fd5c207` — 2026-12-11 — initial baseline, approved by user (plan approved 2026-12-11)
 
 ## Coder Checkpoints (filled by Coordinator — before each Coder invocation)
 <!-- Read-only for the Coder. The Auditor's boundary check compares against the latest line. Add one line per invocation; never delete earlier lines (audit trail). -->
