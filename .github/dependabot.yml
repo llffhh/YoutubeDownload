@@ -1,0 +1,16 @@
+# Copied by /setup-sdlc to .github/dependabot.yml (Standard and Regulated).
+# Keeps SHA-pinned actions in .github/workflows/ and Python dependencies up to date.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7 # wait a week after a release before proposing it
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
