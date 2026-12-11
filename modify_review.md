@@ -22,7 +22,7 @@
 ## MR-02 — Stop before push / PR / merge to `main` (Critical Item I)
 
 - **Type:** critical stop
-- **Status:** stopped — critical I
+- **Status:** resolved — user approved pushing `sdlc/youtube-download-upgrade` and opening PR into `main`
 - **Who:** Coordinator (Stage 6 handoff) → User
 - **What:** Feature branch `sdlc/youtube-download-upgrade` is fully implemented, audited (`PASS`, 0 rejections), smoke-tested (`5 passed`), and ready for remote push / PR / merge to `main`.
 - **When:** 2026-12-11 12:02 UTC — feature commit on `sdlc/youtube-download-upgrade`
