@@ -17,6 +17,8 @@ def _create_ffmpeg_binary(directory: Path) -> Path:
     name = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
     binary = directory / name
     binary.write_bytes(b"fake-ffmpeg")
+    if os.name != "nt":
+        binary.chmod(0o755)
     return binary
 
 

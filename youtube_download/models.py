@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import FrozenInstanceError, dataclass
 from enum import StrEnum
 from pathlib import Path
 
@@ -34,7 +34,12 @@ class ErrorCode(StrEnum):
     POSTPROCESS_FAILED = "POSTPROCESS_FAILED"
 
 
-@dataclass(frozen=True)
+_EXCEPTION_RUNTIME_ATTRS = frozenset(
+    {"__traceback__", "__cause__", "__context__", "__suppress_context__", "__notes__"}
+)
+
+
+@dataclass
 class DownloadError(Exception):
     """Typed, sanitized domain error raised across core boundaries."""
 
@@ -43,6 +48,16 @@ class DownloadError(Exception):
 
     def __post_init__(self) -> None:
         super().__init__(self.message)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        is_initial_field = name in {"code", "message"} and name not in self.__dict__
+        if name in _EXCEPTION_RUNTIME_ATTRS or is_initial_field:
+            super().__setattr__(name, value)
+            return
+        raise FrozenInstanceError(f"cannot assign to field {name!r}")
+
+    def __delattr__(self, name: str) -> None:
+        raise FrozenInstanceError(f"cannot delete field {name!r}")
 
     def __str__(self) -> str:
         return self.message

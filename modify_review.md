@@ -29,3 +29,14 @@
 - **Where:** Branch `sdlc/youtube-download-upgrade` → `main` (all components `C-01..C-05`, `E-01..E-12`, `INV-01..INV-07`, `J-01..J-04`)
 - **Why:** Pushing to remote, opening a PR, or merging to `main` is an external / irreversible action (Critical Item `I` in `autonomous_mode.md`) requiring explicit user approval.
 - **How:** Committed locally on `sdlc/youtube-download-upgrade` only; stopped and presented options to the User.
+
+## MR-03 — Fix Linux POSIX execute bit in `test_ffmpeg.py` and Python 3.12 `DownloadError` exception attrs
+
+- **Type:** autonomous fix
+- **Status:** done
+- **Who:** GitHub Actions `lint-test` (Ubuntu + Python 3.12.16) → Coordinator
+- **What:** Added `chmod(0o755)` on POSIX in `tests/unit/test_ffmpeg.py::_create_ffmpeg_binary` and updated `youtube_download/models.py::DownloadError` to allow Python exception runtime attributes (`__traceback__`, `__cause__`, `__context__`, `__suppress_context__`, `__notes__`) while still raising `FrozenInstanceError` on mutations to `code`/`message`.
+- **When:** 2026-12-13 14:23 UTC — commit on `sdlc/youtube-download-upgrade`
+- **Where:** `tests/unit/test_ffmpeg.py`, `youtube_download/models.py` (`E-01..E-12`, `C-02`)
+- **Why:** `lint-test` failed 2 unit tests on Ubuntu/Python 3.12 (`os.access(..., os.X_OK)` required execute bit on Linux, and Python 3.12 `contextlib` raised `FrozenInstanceError` when setting `exc.__traceback__` on a frozen dataclass `Exception`). Contract behavior is unchanged.
+- **How:** Verified `ruff`, `mypy --strict`, `bandit`, `pytest tests/unit` (57 passed), `pytest tests/acceptance --ignore=tests/acceptance/smoke` (94 passed), and `tests/acceptance/` unchanged; pushed to PR #1.
